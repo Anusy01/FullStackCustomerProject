@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html ng-app="mallApp">
+<head>
+  <meta charset="utf-8" />
+  <title>Shopping Mall - Customers</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+  <script src="app.js"></script>
+</head>
+<body ng-controller="CustomerController">
+  <div class="container">
+    <h2>Shopping Mall — Customer Management</h2>
+
+    <!-- Add Customer -->
+    <div class="section">
+      <h3>Add Customer</h3>
+      <input type="text" ng-model="customer.name" placeholder="Name" required>
+      <input type="number" ng-model="customer.phone" placeholder="Phone" required>
+      <input type="email" ng-model="customer.email" placeholder="Email" required>
+      <button ng-click="addCustomer()">Add</button>
+    </div>
+
+    <!-- Update Customer -->
+    <div class="section">
+      <h3>Update Customer by ID</h3>
+      <input type="number" ng-model="updateId" placeholder="ID">
+      <input type="text" ng-model="updateName" placeholder="Updated Name">
+      <input type="number" ng-model="updatePhone" placeholder="Updated Phone">
+      <input type="email" ng-model="updateEmail" placeholder="Updated Email">
+      <button ng-click="updateCustomer()">Update</button>
+    </div>
+
+    <!-- Delete Customer -->
+    <div class="section">
+      <h3>Delete Customer by ID</h3>
+      <input type="number" ng-model="deleteId" placeholder="ID">
+      <button ng-click="deleteCustomer()">Delete</button>
+    </div>
+
+    <!-- List -->
+    <div class="section">
+      <h3>All Customers</h3>
+      <button ng-click="fetchCustomers()">Fetch & Display All</button>
+      <table>
+        <tr><th>ID</th><th>Name</th><th>Phone</th><th>Email</th></tr>
+        <tr ng-repeat="c in customers">
+          <td>{{c.id}}</td><td>{{c.name}}</td><td>{{c.phone}}</td><td>{{c.email}}</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</body>
+</html>
